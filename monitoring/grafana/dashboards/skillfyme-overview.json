@@ -64,8 +64,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (job) (rate(http_request_duration_seconds_count{status=~\"5..\"}[1m]))",
-          "legendFormat": "{{job}}",
+          "expr": "sum(rate(http_request_duration_seconds_count{status=~\"5..\"}[1m])) or vector(0)",
+          "legendFormat": "5xx errors (all services)",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"

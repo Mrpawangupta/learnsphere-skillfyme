@@ -1,0 +1,9 @@
+assessment-engine up
+course-catalog up
+credits-currency up
+enrollment up
+learning-path down
+live-session up
+notification up
+payment up
+ui-backend up
