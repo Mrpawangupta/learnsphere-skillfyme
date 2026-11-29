@@ -148,6 +148,7 @@ services:
       PAYMENT_URL: http://payment:9107
       NOTIFICATION_URL: http://notification:9108
       JWT_SECRET: skillfyme_jwt_secret_change_in_prod
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-200}
       DATABASE_URL: postgresql://skillfyme:skillfyme_secret@postgres:5432/skillfyme
       LOG_LEVEL: info
     ports:
