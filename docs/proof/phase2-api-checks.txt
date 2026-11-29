@@ -1,0 +1,43 @@
+== Phase 2: API verification ==
+[PASS] GET :4000/health (expected 200, got 200)
+[PASS] GET :9101/health (expected 200, got 200)
+[PASS] GET :9102/health (expected 200, got 200)
+[PASS] GET :9103/health (expected 200, got 200)
+[PASS] GET :9104/health (expected 200, got 200)
+[PASS] GET :9105/health (expected 200, got 200)
+[PASS] GET :9106/health (expected 200, got 200)
+[PASS] GET :9107/health (expected 200, got 200)
+[PASS] GET :9108/health (expected 200, got 200)
+[PASS] GET /api/courses (expected 200, got 200)
+{"courses":[{"_id":"6afeda3f6dafdc5e0ce3841b","title":"Full-Stack React & Node.js Development","slug":"full-stack-react-nodejs","description":"Build production-ready full-stack applications with React 18, Node.js, Express, MongoDB, and modern deployment patterns.","shortDescription":"From zero to pr
+[PASS] GET /api/courses/featured (expected 200, got 200)
+{"courses":[{"_id":"6afeda3f6dafdc5e0ce3841b","title":"Full-Stack React & Node.js Development","slug":"full-stack-react-nodejs","description":"Build production-ready full-stack applications with React 18, Node.js, Express, MongoDB, and modern deployment patterns.","shortDescription":"From zero to pr
+[PASS] POST /api/auth/register (expected 201, got 201)
+{"user":{"id":"93289440-d179-4302-8bb0-08bc60dc5730","name":"Api One","email":"api1-1795941773@skillfyme.com","role":"learner"},"token":"<redacted>"}
+[PASS] POST /api/auth/login (expected 200, got 200)
+{"user":{"id":"93289440-d179-4302-8bb0-08bc60dc5730","name":"Api One","email":"api1-1795941773@skillfyme.com","role":"learner"},"token":"<redacted>"}
+[PASS] protected route without token (expected 401, got 401)
+{"error":"Missing or invalid Authorization header"}
+[PASS] protected route with Bearer token (expected 200, got 200)
+{"enrollments":[]}
+[PASS] POST /api/enrollments (expected 201, got 201)
+{"id":"933633ba-7ce9-4c0b-b87d-d608b0341e73","user_id":"93289440-d179-4302-8bb0-08bc60dc5730","course_id":"6afeda3f6dafdc5e0ce3841b","status":"active","progress":0,"enrolled_at":"2026-11-29T08:42:54.223Z","completed_at":null,"updated_at":"2026-11-29T08:42:54.223Z"}
+[PASS] GET /api/enrollments/me (expected 200, got 200)
+{"enrollments":[{"id":"933633ba-7ce9-4c0b-b87d-d608b0341e73","userId":"93289440-d179-4302-8bb0-08bc60dc5730","courseId":"6afeda3f6dafdc5e0ce3841b","status":"active","progress":0,"enrolledAt":"2026-11-29T08:42:54.223Z","completedAt":null,"course":{"title":"Full-Stack React & Node.js Development","dur
+[PASS] GET /api/learning-paths (expected 200, got 200)
+{"paths":[{"title":"AI & Generative AI Engineer","description":"Dive deep into LLMs, prompt engineering, RAG architectures, and building production AI applications.","short_description":null,"category":"AI & Machine Learning","level":"intermediate","price":0,"currency":"USD","duration_weeks":22,"is_
+[PASS] GET /api/live-sessions (expected 200, got 200)
+{"sessions":[{"_id":"6afeda3f6dafdc5e0ce3841e","title":"Kubernetes in Production: Lessons from the Trenches","description":"Real-world war stories from running Kubernetes at scale.","format":"webinar","instructor":{"id":"inst-001","name":"Priya Mehta","title":"Principal Cloud Architect"},"scheduledA
+[PASS] book a seat (capacity 1) (expected 201, got 201)
+{"message":"Booking confirmed","sessionId":"6b0be58e48f41a9828e527eb"}
+[PASS] POST /api/auth/register (second user) (expected 201, got 201)
+{"user":{"id":"21cb96ec-fc7b-4144-9949-5b4e6e7a33d3","name":"Api Two","email":"api2-1795941773@skillfyme.com","role":"learner"},"token":"<redacted>"}
+[PASS] booking refused when session is full (expected 409, got 409)
+{"error":"Request failed with status code 409","path":"/api/live-sessions/6b0be58e48f41a9828e527eb/book","timestamp":"2026-11-29T08:42:54.477Z"}
+[PASS] GET /api/credits/balance (expected 200, got 200)
+{"userId":"93289440-d179-4302-8bb0-08bc60dc5730","balance":0,"usdEquivalent":"0.00"}
+[PASS] POST /api/payments/intent (expected 200, got 200)
+{"paymentId":"af606276-ff7e-4e99-8ed8-81d5b15d7fd7","clientSecret":"pi_demo_1795941774521_secret_demo","amount":49.99,"currency":"USD"}
+[PASS] POST /api/payments/:id/confirm (expected 200, got 200)
+{"success":true,"payment":{"id":"af606276-ff7e-4e99-8ed8-81d5b15d7fd7","user_id":"93289440-d179-4302-8bb0-08bc60dc5730","amount":"49.99","currency":"USD","status":"completed","provider":"stripe","provider_payment_id":"pi_demo_1795941774521","items":[{"courseId":"6afeda3f6dafdc5e0ce3841b"}],"coupon_c
+== 25 passed, 0 failed ==
