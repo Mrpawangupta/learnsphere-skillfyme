@@ -1,5 +1,7 @@
 # LearnSphere — Enterprise Learning Platform
 
+[![CI](https://github.com/Mrpawangupta/learnsphere-skillfyme/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrpawangupta/learnsphere-skillfyme/actions/workflows/ci.yml)
+
 > A polyglot microservices platform for enterprise-grade online learning, skill development, and workforce upskilling — built on cloud-native principles.
 
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](#19-license)
