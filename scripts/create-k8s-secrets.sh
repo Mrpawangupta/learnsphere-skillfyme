@@ -9,6 +9,8 @@ NS="${1:-skillfyme-dev}"
 
 JWT_SECRET="${JWT_SECRET:-$(openssl rand -hex 32)}"
 DATABASE_URL="${DATABASE_URL:-postgresql://skillfyme:${POSTGRES_PASSWORD}@postgres:5432/skillfyme}"
+DATABASE_URL_ASYNC="${DATABASE_URL_ASYNC:-postgresql+asyncpg://skillfyme:${POSTGRES_PASSWORD}@postgres:5432/skillfyme}"
+DATABASE_URL_GO="${DATABASE_URL_GO:-postgres://skillfyme:${POSTGRES_PASSWORD}@postgres:5432/skillfyme?sslmode=disable}"
 MONGODB_URI="${MONGODB_URI:-mongodb://mongodb:27017/skillfyme}"
 STRIPE_SECRET_KEY="${STRIPE_SECRET_KEY:-not-configured}"
 SMTP_HOST="${SMTP_HOST:-smtp.mailtrap.io}"
@@ -21,6 +23,9 @@ kubectl create namespace "$NS" --dry-run=client -o yaml | kubectl apply -f -
 kubectl -n "$NS" create secret generic skillfyme-secrets \
   --from-literal=JWT_SECRET="$JWT_SECRET" \
   --from-literal=DATABASE_URL="$DATABASE_URL" \
+  --from-literal=POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
+  --from-literal=DATABASE_URL_ASYNC="$DATABASE_URL_ASYNC" \
+  --from-literal=DATABASE_URL_GO="$DATABASE_URL_GO" \
   --from-literal=MONGODB_URI="$MONGODB_URI" \
   --from-literal=STRIPE_SECRET_KEY="$STRIPE_SECRET_KEY" \
   --from-literal=SMTP_HOST="$SMTP_HOST" \
