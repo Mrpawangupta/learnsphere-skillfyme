@@ -37,7 +37,7 @@ app.use(cors({
 
 // ─── Rate Limiting ───────────────────────────────────────────────────────────
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, max: 20, standardHeaders: true }));
-app.use('/api', rateLimit({ windowMs: 60 * 1000, max: 200, standardHeaders: true }));
+app.use('/api', rateLimit({ windowMs: 60 * 1000, max: Number(process.env.RATE_LIMIT_MAX) || 200, standardHeaders: true }));
 
 // ─── Body Parsing & Logging ──────────────────────────────────────────────────
 app.use(express.json({ limit: '1mb' }));
