@@ -4,6 +4,9 @@ kind: Kustomization
 bases:
   - ../../base
 
+resources:
+  - databases.yaml
+
 namespace: skillfyme-dev
 
 patchesStrategicMerge:
@@ -11,3 +14,49 @@ patchesStrategicMerge:
 
 commonLabels:
   environment: dev
+
+images:
+  - name: ghcr.io/skillfyme/ui-frontend
+    newName: ghcr.io/mrpawangupta/ui-frontend
+    newTag: latest
+  - name: ghcr.io/skillfyme/ui-backend
+    newName: ghcr.io/mrpawangupta/ui-backend
+    newTag: latest
+  - name: ghcr.io/skillfyme/course-catalog
+    newName: ghcr.io/mrpawangupta/course-catalog
+    newTag: latest
+  - name: ghcr.io/skillfyme/learning-path
+    newName: ghcr.io/mrpawangupta/learning-path
+    newTag: latest
+  - name: ghcr.io/skillfyme/assessment-engine
+    newName: ghcr.io/mrpawangupta/assessment-engine
+    newTag: latest
+  - name: ghcr.io/skillfyme/live-session
+    newName: ghcr.io/mrpawangupta/live-session
+    newTag: latest
+  - name: ghcr.io/skillfyme/credits-currency
+    newName: ghcr.io/mrpawangupta/credits-currency
+    newTag: latest
+  - name: ghcr.io/skillfyme/enrollment
+    newName: ghcr.io/mrpawangupta/enrollment
+    newTag: latest
+  - name: ghcr.io/skillfyme/payment
+    newName: ghcr.io/mrpawangupta/payment
+    newTag: latest
+  - name: ghcr.io/skillfyme/notification
+    newName: ghcr.io/mrpawangupta/notification
+    newTag: latest
+
+patches:
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target:
+      kind: HorizontalPodAutoscaler
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 1

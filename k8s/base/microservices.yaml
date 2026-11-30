@@ -76,7 +76,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: skillfyme-secrets
-                  key: DATABASE_URL
+                  key: DATABASE_URL_ASYNC
           resources:
             requests: { cpu: "100m", memory: "256Mi" }
             limits: { cpu: "500m", memory: "512Mi" }
@@ -124,7 +124,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: skillfyme-secrets
-                  key: DATABASE_URL
+                  key: DATABASE_URL_GO
           resources:
             requests: { cpu: "50m", memory: "64Mi" }
             limits: { cpu: "300m", memory: "256Mi" }
