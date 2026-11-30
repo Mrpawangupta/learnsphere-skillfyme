@@ -1,0 +1,39 @@
+== 1. Course catalog: 1000 requests, 50 concurrent ==
+  Average:	0.2095 secs
+  Requests/sec:	236.3787
+  10% in 0.1461 secs
+  25% in 0.1762 secs
+  50% in 0.2050 secs
+  75% in 0.2361 secs
+  90% in 0.2665 secs
+  95% in 0.2966 secs
+  99% in 0.4194 secs
+  [200]	1000 responses
+== 2. Redis cache: featured courses, first vs second request ==
+request 1: 0.009788s
+request 2: 0.001616s
+redis keys:
+courses:featured
+== 3. Enrollment: 100 concurrent requests ==
+  Average:	0.3296 secs
+  Requests/sec:	250.8655
+  10% in 0.2810 secs
+  25% in 0.2955 secs
+  50% in 0.3278 secs
+  75% in 0.3638 secs
+  90% in 0.3857 secs
+  95% in 0.3933 secs
+  99% in 0.3973 secs
+  [201]	100 responses
+== 1b. Course catalog: 1000 requests, 10 concurrent ==
+  Average:	0.0370 secs
+  Requests/sec:	269.4642
+  10% in 0.0255 secs
+  25% in 0.0291 secs
+  50% in 0.0343 secs
+  75% in 0.0422 secs
+  90% in 0.0535 secs
+  95% in 0.0595 secs
+  99% in 0.0731 secs
+  [200]	1000 responses
+Environment: 4 CPUs, all 17 containers on one Codespace
