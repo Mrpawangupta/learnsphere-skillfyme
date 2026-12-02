@@ -1,0 +1,55 @@
+== docker compose ps ==
+NAME                          STATUS
+skillfyme-assessment-engine   Up 3 minutes
+skillfyme-course-catalog      Up 3 minutes
+skillfyme-credits-currency    Up 3 minutes
+skillfyme-elasticsearch       Up 3 minutes
+skillfyme-enrollment          Up 3 minutes
+skillfyme-grafana             Up 3 minutes
+skillfyme-kafka               Up 3 minutes
+skillfyme-learning-path       Up 3 minutes
+skillfyme-live-session        Up 3 minutes
+skillfyme-mongo               Up 3 minutes (healthy)
+skillfyme-notification        Up 3 minutes
+skillfyme-payment             Up 3 minutes
+skillfyme-postgres            Up 3 minutes (healthy)
+skillfyme-prometheus          Up 3 minutes
+skillfyme-redis               Up 3 minutes (healthy)
+skillfyme-ui-backend          Up 3 minutes
+skillfyme-ui-frontend         Up 3 minutes
+skillfyme-zookeeper           Up 3 minutes
+
+== Health check on every service ==
+Port 3000: HTTP 200 
+Port 4000: HTTP 200 ok
+Port 9101: HTTP 200 ok
+Port 9102: HTTP 200 ok
+Port 9103: HTTP 200 ok
+Port 9104: HTTP 200 ok
+Port 9105: HTTP 200 ok
+Port 9106: HTTP 200 ok
+Port 9107: HTTP 200 ok
+Port 9108: HTTP 200 ok
+
+== MongoDB seed: courses and categories ==
+courses: 7
+categories: 6
+sessions: 2
+
+== PostgreSQL tables ==
+              List of relations
+ Schema |      Name      | Type  |   Owner   
+--------+----------------+-------+-----------
+ public | assessments    | table | skillfyme
+ public | attempts       | table | skillfyme
+ public | enrollments    | table | skillfyme
+ public | learning_paths | table | skillfyme
+ public | payments       | table | skillfyme
+ public | questions      | table | skillfyme
+ public | users          | table | skillfyme
+(7 rows)
+
+== Redis ==
+redis ping: PONG
+ui-backend sees redis: ok
+credits-currency (uses redis) balance call: HTTP 200
