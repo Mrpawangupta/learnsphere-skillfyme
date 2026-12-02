@@ -1,0 +1,50 @@
+== kubectl get pods,svc,hpa -n skillfyme-dev ==
+NAME                                     READY   STATUS    RESTARTS        AGE
+pod/assessment-engine-57b565c4bd-bg597   1/1     Running   3 (7m7s ago)    9m28s
+pod/course-catalog-59799f6ffb-cr8h7      1/1     Running   1 (8m39s ago)   9m28s
+pod/credits-currency-7c48d8b855-d472f    1/1     Running   0               9m28s
+pod/enrollment-798d879dc6-pdpdt          1/1     Running   2 (7m11s ago)   9m28s
+pod/learning-path-56f54868cf-2fk6p       1/1     Running   2 (7m5s ago)    9m28s
+pod/live-session-78765ff6cc-t6gxx        1/1     Running   1 (7m58s ago)   9m28s
+pod/mongodb-7888547cf6-wttwd             1/1     Running   0               9m28s
+pod/notification-649d449466-92k74        1/1     Running   0               9m27s
+pod/payment-779b684b8b-l7ld6             1/1     Running   2 (7m8s ago)    9m27s
+pod/postgres-c7cf97d64-sm2pt             1/1     Running   0               9m27s
+pod/redis-64fb578847-48lqm               1/1     Running   0               9m27s
+pod/ui-backend-655cfcbf5b-mlsh9          1/1     Running   0               9m27s
+pod/ui-frontend-876c7b8f8-vmz8m          1/1     Running   0               9m26s
+
+NAME                        TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)     AGE
+service/assessment-engine   ClusterIP   10.96.139.8     <none>        9103/TCP    9m28s
+service/course-catalog      ClusterIP   10.96.27.65     <none>        9101/TCP    9m28s
+service/credits-currency    ClusterIP   10.96.253.163   <none>        9105/TCP    9m28s
+service/enrollment          ClusterIP   10.96.238.55    <none>        9106/TCP    9m28s
+service/learning-path       ClusterIP   10.96.119.129   <none>        9102/TCP    9m28s
+service/live-session        ClusterIP   10.96.29.254    <none>        9104/TCP    9m28s
+service/mongodb             ClusterIP   10.96.46.74     <none>        27017/TCP   9m28s
+service/notification        ClusterIP   10.96.7.154     <none>        9108/TCP    9m28s
+service/payment             ClusterIP   10.96.41.142    <none>        9107/TCP    9m28s
+service/postgres            ClusterIP   10.96.201.220   <none>        5432/TCP    9m28s
+service/redis               ClusterIP   10.96.40.124    <none>        6379/TCP    9m28s
+service/ui-backend          ClusterIP   10.96.247.2     <none>        4000/TCP    9m28s
+service/ui-frontend         ClusterIP   10.96.138.225   <none>        3000/TCP    9m28s
+
+NAME                                                     REFERENCE                   TARGETS                                     MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/course-catalog-hpa   Deployment/course-catalog   cpu: <unknown>/70%                          1         8         1          9m28s
+horizontalpodautoscaler.autoscaling/enrollment-hpa       Deployment/enrollment       cpu: <unknown>/70%                          1         6         1          9m28s
+horizontalpodautoscaler.autoscaling/ui-backend-hpa       Deployment/ui-backend       cpu: <unknown>/70%, memory: <unknown>/80%   1         10        1          9m28s
+
+== kubectl rollout status ==
+deployment "assessment-engine" successfully rolled out
+deployment "course-catalog" successfully rolled out
+deployment "credits-currency" successfully rolled out
+deployment "enrollment" successfully rolled out
+deployment "learning-path" successfully rolled out
+deployment "live-session" successfully rolled out
+deployment "mongodb" successfully rolled out
+deployment "notification" successfully rolled out
+deployment "payment" successfully rolled out
+deployment "postgres" successfully rolled out
+deployment "redis" successfully rolled out
+deployment "ui-backend" successfully rolled out
+deployment "ui-frontend" successfully rolled out
