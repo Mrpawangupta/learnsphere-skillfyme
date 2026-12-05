@@ -20,9 +20,19 @@ cartRouter.post('/items', async (req, res, next) => {
     const raw = await redis.get(key);
     const cart = raw ? JSON.parse(raw) : { items: [], total: 0, discount: 0 };
 
-    const existing = cart.items.find((i) => i.courseId === req.body.courseId);
+    const { courseId } = req.body;
+    if (!courseId) return res.status(400).json({ error: 'courseId required' });
+    let course;
+    try {
+      ({ data: course } = await clients.courseCatalog.get(`/api/v1/courses/${courseId}`));
+    } catch { return res.status(404).json({ error: 'course not found' }); }
+    const existing = cart.items.find((i) => i.courseId === courseId);
     if (!existing) {
-      cart.items.push({ id: `ci-${Date.now()}`, ...req.body });
+      cart.items.push({
+        id: `ci-${Date.now()}`, courseId, type: 'course',
+        title: course.title, price: course.price,
+        instructor: course.instructor?.name || '',
+      });
       cart.total = cart.items.reduce((s, i) => s + (i.price || 0), 0);
       await redis.setEx(key, 3600, JSON.stringify(cart));
     }
