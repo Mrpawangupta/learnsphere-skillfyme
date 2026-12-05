@@ -1,0 +1,10 @@
+ghcr.io/mrpawangupta/ui-frontend anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/ui-backend anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/course-catalog anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/learning-path anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/assessment-engine anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/live-session anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/credits-currency anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/enrollment anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/payment anonymous pull-auth: HTTP 200
+ghcr.io/mrpawangupta/notification anonymous pull-auth: HTTP 200
