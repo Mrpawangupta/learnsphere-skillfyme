@@ -36,4 +36,4 @@ courses:featured
   95% in 0.0595 secs
   99% in 0.0731 secs
   [200]	1000 responses
-Environment: 4 CPUs, all 17 containers on one Codespace
+Environment: 4 CPUs, all 18 containers on one Codespace
