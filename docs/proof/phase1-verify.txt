@@ -20,7 +20,7 @@ skillfyme-ui-frontend         Up 3 minutes
 skillfyme-zookeeper           Up 3 minutes
 
 == Health check on every service ==
-Port 3000: HTTP 200 
+Port 3000: HTTP 200 ok
 Port 4000: HTTP 200 ok
 Port 9101: HTTP 200 ok
 Port 9102: HTTP 200 ok
