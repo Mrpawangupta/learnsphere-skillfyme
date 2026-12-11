@@ -1067,9 +1067,8 @@ cd learnsphere-skillfyme
 cp .env.example .env   # docker compose reads this root file; never commit it
 ```
 
-Optional per-service templates:
 
-### Environment Configuration
+#### Per-service .env (optional)
 
 ```bash
 # Copy env template for each service
