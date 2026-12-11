@@ -14,7 +14,45 @@
 
 ---
 
-## Table of Contents
+## Learner Submission
+
+**Name:** Pawan Gupta
+**GitHub:** [Mrpawangupta](https://github.com/Mrpawangupta)
+**Course:** SkillFyMe, DevOps with AI (Capstone and Career Prep)
+**Assignment:** Project 1, LearnSphere Learner Checklist (Phases 1 to 8)
+**Source repo (mentor):** Skillfyme-R/Project-1-LearnSphere_Skillfyme
+**This repo:** Mrpawangupta/learnsphere-skillfyme
+
+### Problem statement
+LearnSphere is a polyglot microservices learning platform (Node.js, Python, Go, React) that was scaffolded but not production-ready: broken DB init, fake authentication, no tests, lenient CI, no metrics, and several setup paths that did not work. The task was to run, verify and deploy it end to end, and then complete the engineering tasks that make it production-grade.
+
+### Solution approach
+Followed the Learner Checklist phase by phase, one branch and one PR per task, merging only after CI was green. Fixed what blocked verification, proved each phase with logs or screenshots in `docs/proof/`, and documented bugs found along the way.
+
+### Setup and execution
+See [15. Installation & Setup](#15-installation--setup) below for the full guide. Quick path:
+
+    cp .env.example .env
+    docker compose up -d --build
+    docker compose ps
+    for p in 3000 4000 9101 9102 9103 9104 9105 9106 9107 9108; do printf "Port %s: " $p; curl -sL http://localhost:$p/health | jq -r .status; done
+
+### Evidence (Phase 8)
+| Item | Link |
+|---|---|
+| docker compose ps and health loop | docs/proof/phase8-docker-compose-ps.png, docs/proof/phase8-health-loop.png, docs/proof/phase1-verify.txt |
+| Phase 2 API checks | scripts/phase2-api-checks.sh, docs/proof/phase2-api-checks.txt |
+| Phase 3 UI screenshots | docs/proof/ui-*.png |
+| Phase 4 load test | docs/proof/phase4-load-test.txt |
+| Green CI run (10 image builds + Trivy) | https://github.com/Mrpawangupta/learnsphere-skillfyme/actions/runs/47561032479 |
+| GHCR packages (all public) | https://github.com/Mrpawangupta?tab=packages, docs/proof/phase8-ghcr-public-check.txt |
+| Kubernetes (kind) | docs/proof/phase6-kubectl.txt, docs/proof/phase6-api-checks-on-k8s.txt |
+| Phase 7 required tasks 1 to 7 | merged PRs in this repo |
+| Write-up | docs/WRITEUP.md |
+
+Stretch tasks 8 to 12 were not attempted.
+
+---## Table of Contents
 
 1. [Project Overview](#1-project-overview)
 2. [Business Problem](#2-business-problem)
@@ -447,8 +485,8 @@ learnsphere-skillfyme/
 ├── scripts/
 │   └── postgres-init.sql         # Schema and seed data for 4 databases; auto-run on startup
 │
-├── docker-compose.yml            # 10 app + 9 infra services (19 containers total)
-├── package.json                  # Yarn workspace root — dev, test, lint, docker, k8s scripts
+├── docker-compose.yml            # 10 app + 8 infra services (18 containers total)
+├── package.json                  # npm workspace root — dev, test, lint, docker, k8s scripts
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml                # Lint + test (Node, Python, Go) + Docker build + Trivy scan
@@ -933,10 +971,10 @@ flowchart TD
 
 ### Docker Compose — Local Stack
 
-Full local environment: **19 containers** (10 app + 9 infrastructure)
+Full local environment: **18 containers** (10 app + 8 infrastructure)
 
 ```bash
-docker-compose up --build
+docker compose up --build
 # Infrastructure: MongoDB, PostgreSQL, Redis, Elasticsearch, Kafka, Zookeeper
 # Application: all 10 services on their designated ports
 ```
@@ -1009,7 +1047,7 @@ Kubernetes liveness and readiness probes hit `/health` with `initialDelaySeconds
 | Tool | Version | Purpose |
 |------|---------|---------|
 | Node.js | 18+ | Run Node.js services locally |
-| Yarn | 2+ (Berry) | Workspace package manager |
+| npm | 9+ | Package manager (comes with Node.js) |
 | Python | 3.11+ | Run learning-path service |
 | Go | 1.21+ | Run assessment-engine |
 | Docker | 24+ | Containerise all services |
@@ -1023,7 +1061,14 @@ git clone https://github.com/Mrpawangupta/learnsphere-skillfyme.git
 cd learnsphere-skillfyme
 ```
 
-### Environment Configuration
+### Environment Configuration (root, required for docker compose)
+
+```bash
+cp .env.example .env   # docker compose reads this root file; never commit it
+```
+
+
+#### Per-service .env (optional)
 
 ```bash
 # Copy env template for each service
@@ -1036,14 +1081,14 @@ done
 ### Run with Docker Compose (Recommended)
 
 ```bash
-# Build and start all 19 containers
-docker-compose up --build
+# Build and start all 18 containers
+docker compose up --build
 
 # Run in background
-docker-compose up -d --build
+docker compose up -d --build
 
 # Follow logs
-docker-compose logs -f ui-frontend ui-backend course-catalog
+docker compose logs -f ui-frontend ui-backend course-catalog
 ```
 
 **Verification:**
@@ -1055,6 +1100,7 @@ docker-compose logs -f ui-frontend ui-backend course-catalog
 | `http://localhost:9101/health` | Course catalog health |
 | `http://localhost:9102/health` | Learning path health |
 | `http://localhost:9103/health` | Assessment engine health |
+| `http://localhost:3000/health` | `{"status":"ok","service":"ui-frontend"}` |
 
 ### Run Locally (Development Mode)
 
