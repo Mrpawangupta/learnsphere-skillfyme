@@ -16,12 +16,12 @@
 
 ## Learner Submission
 
-**Name:** Pawan Gupta
-**GitHub:** [Mrpawangupta](https://github.com/Mrpawangupta)
-**Course:** SkillFyMe, DevOps with AI (Capstone and Career Prep)
-**Assignment:** Project 1, LearnSphere Learner Checklist (Phases 1 to 8)
-**Source repo (mentor):** Skillfyme-R/Project-1-LearnSphere_Skillfyme
-**This repo:** Mrpawangupta/learnsphere-skillfyme
+**Name:** Pawan Gupta  
+**GitHub:** [Mrpawangupta](https://github.com/Mrpawangupta)  
+**Course:** SkillFyMe, DevOps with AI (Capstone and Career Prep)  
+**Assignment:** Project 1, LearnSphere Learner Checklist (Phases 1 to 8)  
+**Source repo (mentor):** Skillfyme-R/Project-1-LearnSphere_Skillfyme  
+**This repo:** Mrpawangupta/learnsphere-skillfyme  
 
 ### Problem statement
 LearnSphere is a polyglot microservices learning platform (Node.js, Python, Go, React) that was scaffolded but not production-ready: broken DB init, fake authentication, no tests, lenient CI, no metrics, and several setup paths that did not work. The task was to run, verify and deploy it end to end, and then complete the engineering tasks that make it production-grade.
