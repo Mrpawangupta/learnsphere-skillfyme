@@ -1,6 +1,6 @@
 # LearnSphere: Write-up
 
-**Name:** Pawan Gupta | **Repo:** Mrpawangupta/learnsphere-skillfyme  
+**Name:** Pawan Kumar | **Repo:** Mrpawangupta/learnsphere-skillfyme  
 **Assignment:** Project 1, LearnSphere Learner Checklist (Phases 1 to 8)  
 
 ## 1. Architecture decisions
