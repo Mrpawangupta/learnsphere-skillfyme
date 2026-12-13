@@ -16,7 +16,7 @@
 
 ## Learner Submission
 
-**Name:** Pawan Gupta  
+**Name:** Pawan Kumar  
 **GitHub:** [Mrpawangupta](https://github.com/Mrpawangupta)  
 **Course:** SkillFyMe, DevOps with AI (Capstone and Career Prep)  
 **Assignment:** Project 1, LearnSphere Learner Checklist (Phases 1 to 8)  
